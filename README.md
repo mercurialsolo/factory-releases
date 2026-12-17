@@ -9,6 +9,23 @@ You need three things from your factory's admin, sent by password manager:
 - your key (starts with `sf_`)
 - your access token: a client id and a client secret
 
+## Install with a package manager
+
+Mac or Linux ([Homebrew](https://brew.sh)):
+
+```
+brew tap mercurialsolo/tap && brew trust mercurialsolo/tap && brew install mercurialsolo/tap/factory
+```
+
+Windows ([Scoop](https://scoop.sh)):
+
+```
+scoop bucket add mercurialsolo https://github.com/mercurialsolo/scoop-bucket
+scoop install mercurialsolo/factory
+```
+
+Then skip to "Connect" in the section below. Or download a file yourself:
+
 ## Download
 
 Get the file for your machine from the [latest release](https://github.com/mercurialsolo/factory-releases/releases/latest):
