@@ -3,13 +3,9 @@
 The command-line client for your factory: submit work, follow tasks, answer questions, and give Claude Code the
 factory's tools.
 
-You need three things from your factory's admin, sent by password manager:
+You need one thing from your factory's admin: the address of its console, like `https://factory-<name>.staffai.dev`.
 
-- the factory's address, like `https://factory-<name>.staffai.dev`
-- your key (starts with `sf_`)
-- your access token: a client id and a client secret
-
-## Install with a package manager
+## Install
 
 Mac or Linux ([Homebrew](https://brew.sh)):
 
@@ -24,9 +20,42 @@ scoop bucket add mercurialsolo https://github.com/mercurialsolo/scoop-bucket
 scoop install mercurialsolo/factory
 ```
 
-Then skip to "Connect" in the section below. Or download a file yourself:
+Without Homebrew or Scoop, one line installs the latest release after checking its checksum. Mac or Linux:
 
-## Download
+```
+curl -fsSL https://github.com/mercurialsolo/factory-releases/releases/latest/download/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```
+irm https://github.com/mercurialsolo/factory-releases/releases/latest/download/install.ps1 | iex
+```
+
+## Sign in
+
+```
+factory login https://factory-<name>.staffai.dev
+```
+
+Your browser opens the factory's console. Sign in with your Google account; the terminal then says
+`signed in as <you>`. Nothing to copy or paste. On a machine with no browser (an ssh session, a remote agent), run
+`factory login --no-browser <address>`, open the link it prints on any device, and paste back the line the page shows.
+
+Then add your own Claude account, so your tasks run on it (the sign-in token stays on the factory server):
+
+```
+factory account add <you>-claude --login
+```
+
+Give Claude Code and Codex the factory:
+
+```
+factory skill --install
+claude mcp add factory -- factory mcp
+```
+
+## Download a file yourself
 
 Get the file for your machine from the [latest release](https://github.com/mercurialsolo/factory-releases/releases/latest):
 
@@ -39,41 +68,9 @@ Get the file for your machine from the [latest release](https://github.com/mercu
 | Windows, x86_64 | `factory-<version>-x86_64-pc-windows-msvc.zip` |
 | Windows on Arm | `factory-<version>-aarch64-pc-windows-msvc.zip` |
 
-`SHA256SUMS` in each release lists every file's checksum.
-
-## Install and connect
-
-**Mac or Linux** (in Terminal):
-
-```
-mkdir -p ~/.local/bin && tar -xzf factory-*.tar.gz && mv factory-*/factory ~/.local/bin/
-xattr -d com.apple.quarantine ~/.local/bin/factory 2>/dev/null   # Mac only
-export FACTORY_ACCESS_CLIENT_ID=<client id> FACTORY_ACCESS_CLIENT_SECRET=<client secret>
-factory connect https://factory-<name>.staffai.dev      # paste your key, press Enter, then Ctrl-D
-factory whoami
-```
-
-Add the two `export` lines to `~/.zshrc` (Mac) or `~/.bashrc` (Linux) so new terminals have them. If `factory` is
-not found, add `export PATH="$HOME/.local/bin:$PATH"` there too.
-
-**Windows** (in PowerShell):
-
-```
-Expand-Archive factory-*.zip $env:TEMP\factory -Force
-$dir = "$env:LOCALAPPDATA\Programs\factory"; New-Item -ItemType Directory -Force $dir | Out-Null
-Copy-Item $env:TEMP\factory\*\factory.exe $dir; Unblock-File $dir\factory.exe
-[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User") + ";$dir", "User")
-setx FACTORY_ACCESS_CLIENT_ID "<client id>"; setx FACTORY_ACCESS_CLIENT_SECRET "<client secret>"
-```
-
-Open a new PowerShell window, then:
-
-```
-factory connect https://factory-<name>.staffai.dev      # paste your key, press Enter, then Ctrl-Z and Enter
-factory whoami
-```
-
-If Windows SmartScreen warns about the file: More info, then Run anyway.
+`SHA256SUMS` in each release lists every file's checksum. Put `factory` (Windows: `factory.exe`) on your PATH; on a
+Mac run `xattr -d com.apple.quarantine <path to factory>` once. If Windows SmartScreen warns about the file: More
+info, then Run anyway.
 
 ## Use it
 
@@ -86,11 +83,11 @@ factory task answer <task id> "use the second option"
 
 `factory --help` and `factory <command> --help` list everything.
 
-**From Claude Code:** `claude mcp add factory -- factory mcp`, then ask Claude to queue or check factory work.
+From Claude Code, ask Claude to queue or check factory work.
 
 ## Files
 
 Your connection is saved in `~/.factory/client.json` (Windows: `%USERPROFILE%\.factory\client.json`), readable only
-by you. `factory disconnect` removes it.
+by you. `factory disconnect` removes it. You can also see and answer your tasks in the console.
 
 See LICENSE for the terms of use.
