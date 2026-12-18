@@ -6,8 +6,10 @@ going to the next. Stop after 3 failed attempts on a step and report what failed
 You need one thing: your factory console's address, like `https://factory-<name>.staffai.dev`. Your factory's admin
 gives it to you. You never need a key or a token, and you never copy one.
 
-Steps marked **[person]** need the person at a browser (a Google or Claude sign-in). An agent stops there, shows the
-person the link or command, and waits.
+A person can hand this whole page to their coding agent: "Install the factory client from
+https://raw.githubusercontent.com/mercurialsolo/factory-releases/main/INSTALL.md and sign me in to
+https://factory-<name>.staffai.dev". The agent runs every step. Steps marked **[person]** need the person: a sign-in
+in the browser, or a code to paste. An agent stops there, says what to do, and waits.
 
 ## 1. Install
 
@@ -38,22 +40,21 @@ irm https://github.com/mercurialsolo/factory-releases/releases/latest/download/i
 
 Check: `factory --version` prints a version.
 
-## 2. Sign in [person]
+## 2. Sign in
 
 ```sh
 factory login https://factory-<name>.staffai.dev
 ```
 
-The browser opens the console. Sign in with Google and press **Sign in the CLI**. The terminal says
-`signed in as <email>`.
+The browser opens the console. **[person]** Sign in with Google and press **Sign in the CLI**. The sign-in comes back
+to the CLI by itself, and the terminal says `signed in as <email>`.
 
-On a machine with no browser (an ssh session, a remote agent):
+On a machine with no browser (an ssh session, a remote agent), the person runs this in their own terminal, because it
+asks them to paste back the line the page shows:
 
 ```sh
 factory login --no-browser https://factory-<name>.staffai.dev
 ```
-
-It prints a link. The person opens it on any device, signs in, and pastes back the line the page shows.
 
 Check: `factory whoami` names the person.
 
@@ -79,7 +80,8 @@ agent answers from `factory task asks`.
 
 ## 4. Add your own model account [person]
 
-Your tasks run on your own account. Its sign-in token stays on the factory server, never on this machine.
+Your tasks run on your own account. Its sign-in token stays on the factory server, never on this machine. The person
+runs these in their own terminal: they ask for a sign-in code, and a code never goes through an agent.
 
 Claude:
 
