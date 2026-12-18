@@ -3,7 +3,7 @@
 The command-line client for your factory: submit work, follow tasks, answer questions, and give Claude Code the
 factory's tools.
 
-You need one thing from your factory's admin: the address of its console, like `https://factory-<name>.staffai.dev`.
+You need one thing from your factory's admin: the address of its console, like `https://<name>.getmason.app`.
 
 Pointing a coding agent or assistant at the install? Give it https://factory-docs.kubric-blog.workers.dev: the same steps, each with a check (as text: `/install.md`).
 
@@ -37,7 +37,7 @@ irm https://github.com/mercurialsolo/factory-releases/releases/latest/download/i
 ## Sign in
 
 ```
-factory login https://factory-<name>.staffai.dev
+factory login https://<name>.getmason.app
 ```
 
 Your browser opens the factory's console. Sign in with your Google account; the terminal then says
