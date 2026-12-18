@@ -5,6 +5,8 @@ factory's tools.
 
 You need one thing from your factory's admin: the address of its console, like `https://factory-<name>.staffai.dev`.
 
+Pointing a coding agent or assistant at the install? Give it [INSTALL.md](INSTALL.md): the same steps, each with a check.
+
 ## Install
 
 Mac or Linux ([Homebrew](https://brew.sh)):
